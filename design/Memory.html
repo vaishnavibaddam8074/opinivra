@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo — Memory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70a88c395c38be18===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#B4C5FF',
+        'on-secondary': '#182D63',
+        'secondary-container': '#33467E',
+        'on-secondary-container': '#A4B6F5',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'background': '#0B1326',
+        'on-background': '#DAE2FD',
+        'surface': '#0B1326',
+        'surface-dim': '#0B1326',
+        'surface-bright': '#31394D',
+        'surface-container-lowest': '#060E20',
+        'surface-container-low': '#131B2E',
+        'surface-container': '#171F33',
+        'surface-container-high': '#222A3D',
+        'surface-container-highest': '#2D3449',
+        'on-surface': '#DAE2FD',
+        'surface-variant': '#3C475A',
+        'on-surface-variant': '#BCC7DE',
+        'outline': '#8691A7',
+        'outline-variant': '#3C475A',
+        'inverse-surface': '#DAE2FD',
+        'inverse-on-surface': '#283044',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Narrow Left Sidebar (Shell Parity with Dashboard) -->
+    <aside class="w-56 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Echo Logo -->
+        <div class="flex items-center gap-gutter-md px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" fill="#EEEFFF"></circle>
+              <path d="M12 5C15.866 5 19 8.13401 19 12" stroke="#EEEFFF" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 2C17.5228 2 22 6.47715 22 12" stroke="#B4C5FF" stroke-width="1.75" stroke-linecap="round"></path>
+              <path d="M12 19C8.13401 19 5 15.866 5 12" stroke="#EEEFFF" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface leading-none">Echo</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">PayZap UPI</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../echo-dashboard/EchoDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../theme-detail/ThemeDetail.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Themes</span>
+              </a>
+            </li>
+            <li>
+              <a href="../promises/Promises.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Promises</span>
+                </span>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">7</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="../ask-echo/AskEcho.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask Echo</span>
+              </a>
+            </li>
+            <li>
+              <a href="../teach-echo/TeachEcho.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Teach Echo</span>
+              </a>
+            </li>
+            <li>
+              <a href="#memory" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">psychology</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Memory</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Subtle Workspace Status Footer -->
+      <div class="px-gutter-sm pt-gutter-lg border-t border-outline-variant flex items-center gap-gutter-sm">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Echo memory active" class="inline-block w-2 h-2 rounded-full bg-success shrink-0"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Memory synced · 4m ago</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header (Shell Parity with Dashboard) -->
+      <header class="px-section py-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Memory</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Stored customer feedback, release notes, promises, and PM corrections
+          </p>
+        </div>
+
+        <!-- Top Right: Search Bar & Profile Avatar -->
+        <div class="flex items-center gap-gutter-lg">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-80">
+            <input id="memory-search" type="search" aria-label="Search stored memories" placeholder="Search themes, promises, memories..." class="w-full pl-9 pr-3 py-gutter-sm rounded bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface placeholder-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors duration-state-change ease-state-change">
+            <button type="submit" aria-label="Submit search" class="absolute left-2.5 inline-flex items-center justify-center text-outline hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <button type="button" aria-label="Ananya Kulkarni profile" class="w-9 h-9 rounded-full bg-secondary-container border border-outline-variant flex items-center justify-center text-on-surface hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">AK</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-section flex flex-col gap-gutter-xl">
+
+        <!-- Stats Strip: Total Memories & Memories by Type -->
+        <section aria-label="Memory statistics" class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-lg">
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Memories</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1,284</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Feedback</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">842</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Releases</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">186</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Promises</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">148</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Corrections</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">108</span>
+          </div>
+        </section>
+
+        <!-- Filter Chips -->
+        <section class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter memories by type">
+          <button type="button" data-memory-filter="All" aria-pressed="true" class="memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+          </button>
+          <button type="button" data-memory-filter="Feedback" aria-pressed="false" class="memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Feedback</span>
+          </button>
+          <button type="button" data-memory-filter="Releases" aria-pressed="false" class="memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Releases</span>
+          </button>
+          <button type="button" data-memory-filter="Promises" aria-pressed="false" class="memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Promises</span>
+          </button>
+          <button type="button" data-memory-filter="Corrections" aria-pressed="false" class="memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Corrections</span>
+          </button>
+        </section>
+
+        <!-- Browsable List of Stored Memories -->
+        <section aria-label="Stored memories" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+          <!-- Memory 1: Feedback -->
+          <article data-memory-type="Feedback" class="memory-card bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Feedback</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Play Store · Dec 14, 2026</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">Used 12 times</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              &#34;Money got debited from my HDFC account twice on v2.3 during dinner rush, though the auto-refund came through in 12 minutes.&#34;
+            </p>
+          </article>
+
+          <!-- Memory 2: Releases -->
+          <article data-memory-type="Releases" class="memory-card bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Release</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Release Notes · Dec 12, 2026</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">Used 24 times</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              v2.3 shipped NPCI idempotency retry prompts and biometric fast-path, cutting duplicate-debit support tickets by 28%.
+            </p>
+          </article>
+
+          <!-- Memory 3: Promises -->
+          <article data-memory-type="Promises" class="memory-card bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Promise</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Support Ticket #PZ-8841 · Dec 11, 2026</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">Used 9 times</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Committed to Rohan Deshmukh that SBI savings handle UPI PIN timeout retries will ship in PayZap v2.4.
+            </p>
+          </article>
+
+          <!-- Memory 4: Corrections -->
+          <article data-memory-type="Corrections" class="memory-card bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Correction</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">PM Correction · Dec 10, 2026</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">Used 17 times</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              Rule #13: Route &#39;Processing...&#39; hangs during checkout to UPI payment failures rather than Slow app loading.
+            </p>
+          </article>
+
+          <!-- Memory 5: Feedback -->
+          <article data-memory-type="Feedback" class="memory-card bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Feedback</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">NPS Survey · Dec 12, 2026</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">Used 6 times</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              &#34;Score 7/10: Merchant QR payments feel snappier since the update, only occasional 8 PM bank lag.&#34;
+            </p>
+          </article>
+
+          <!-- Memory 6: Releases -->
+          <article data-memory-type="Releases" class="memory-card bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Release</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Slack #upi-oncall · Nov 22, 2026</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">Used 19 times</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              v2.1 introduced a 15s checkout hang on HDFC/ICICI handles during peak hours, driving a +140% spike in UPI failure mentions.
+            </p>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.memory-filter-chip');
+      var cards = document.querySelectorAll('.memory-card');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-memory-filter');
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            if (active) {
+              c.className = 'memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change';
+            } else {
+              c.className = 'memory-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change';
+            }
+          });
+          cards.forEach(function (card) {
+            var type = card.getAttribute('data-memory-type');
+            if (filter === 'All' || type === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', 'true');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

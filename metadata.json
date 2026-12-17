@@ -1,0 +1,6 @@
+{
+  "name": "Echo — PayZap UPI",
+  "description": "Product intelligence memory workspace for PayZap UPI: customer feedback, release notes, promises, themes, and PM routing corrections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

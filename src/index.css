@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #B4C5FF;
+  --color-on-primary: #002A78;
+  --color-primary-container: #2563EB;
+  --color-on-primary-container: #EEEFFF;
+
+  --color-secondary: #B4C5FF;
+  --color-on-secondary: #182D63;
+  --color-secondary-container: #33467E;
+  --color-on-secondary-container: #A4B6F5;
+
+  --color-tertiary: #FFB596;
+  --color-on-tertiary: #581E00;
+  --color-tertiary-container: #BC4800;
+  --color-on-tertiary-container: #FFEDE6;
+
+  --color-error: #FFB3AD;
+  --color-on-error: #68000A;
+  --color-error-container: #930013;
+  --color-on-error-container: #FFDAD7;
+
+  --color-warning: #FFB95F;
+  --color-on-warning: #472A00;
+  --color-warning-container: #653E00;
+  --color-on-warning-container: #FFDDB8;
+
+  --color-success: #4EDEA3;
+  --color-on-success: #003824;
+  --color-success-container: #005236;
+  --color-on-success-container: #6FFBBE;
+
+  --color-background: #0B1326;
+  --color-on-background: #DAE2FD;
+  --color-surface: #0B1326;
+  --color-surface-dim: #0B1326;
+  --color-surface-bright: #31394D;
+  --color-surface-container-lowest: #060E20;
+  --color-surface-container-low: #131B2E;
+  --color-surface-container: #171F33;
+  --color-surface-container-high: #222A3D;
+  --color-surface-container-highest: #2D3449;
+  --color-on-surface: #DAE2FD;
+  --color-surface-variant: #3C475A;
+  --color-on-surface-variant: #BCC7DE;
+  --color-outline: #8691A7;
+  --color-outline-variant: #3C475A;
+  --color-inverse-surface: #DAE2FD;
+  --color-inverse-on-surface: #283044;
+  --color-inverse-primary: #0053DB;
+
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Custom typography utilities matching Stitch Memory.html tokens */
+.text-display-lg {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.3px;
+  font-weight: 600;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.text-title-lg {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+/* Subtle custom scrollbar for dark workspace */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060E20;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2D3449;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3C475A;
+}
